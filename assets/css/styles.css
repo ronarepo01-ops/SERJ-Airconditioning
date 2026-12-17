@@ -1152,3 +1152,4 @@ footer{padding:64px 0 24px}
   .cat-types::-webkit-scrollbar{display:none}
   .cat-types button{flex:none}
 }
+.brand-text b,.brand-text span,.nav .cart-btn,.nav .cart-btn .ct{white-space:nowrap}@media(max-width:1180px) and (min-width:901px){.brand-text span{font-size:9px;letter-spacing:.12em}.nav-links{gap:14px}.nav .cart-btn{padding-left:14px;padding-right:14px}}
