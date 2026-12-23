@@ -1167,3 +1167,10 @@ footer{padding:64px 0 24px}
 @media (max-width:600px){#unit-row{grid-template-columns:1fr 90px!important}#book-form .pay-opt{min-width:100%}}
 .nav-links .m-only{display:none}
 @media (max-width:900px){.nav-links .m-only{display:list-item}}
+
+/* booking fixes */
+[hidden]{display:none!important}
+#book-form .field{min-width:0}
+#book-form .field input,#book-form .field select{width:100%;min-width:0;box-sizing:border-box}
+#unit-row{grid-template-columns:minmax(0,1fr) 110px!important}
+@media (max-width:600px){#unit-row{grid-template-columns:minmax(0,1fr) 84px!important}}
