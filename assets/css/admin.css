@@ -316,3 +316,59 @@ body{background:#F4F7F5}
   .modal-card{padding:20px}
   .ph .btn{width:100%}
 }
+
+/* ===== Bookings & schedule ===== */
+.tabs button .tab-badge{margin-left:auto}
+.st-new{background:#FFF4CC;color:#8A5A00;border-color:#F4D27A}
+.st-confirmed{background:#E8F0FB;color:#2456A6;border-color:#C7D8F2}
+.st-scheduled{background:#EAF5EE;color:var(--blue);border-color:#CBE5D3}
+.st-installed{background:#1A8A4A;color:#fff;border-color:#1A8A4A}
+.o-pay em.pay-unpaid{color:#B4232C}.o-pay em.pay-partial{color:#B07A00}.o-pay em.pay-paid{color:var(--green)}
+.o-items small{display:block;font-size:12px;color:var(--muted)}
+.o-row{width:100%;cursor:pointer}
+.form-grid .qr-field,.form-grid .sub{grid-column:1/-1}
+.bk-contact{display:flex;gap:8px;flex-wrap:wrap}.bk-contact:empty{display:none}
+.bk-contact .pill{height:32px;text-decoration:none}
+.bk-pref:empty,.bk-paybar:empty{display:none}
+.bk-pref{font-size:13px;background:#FFFBEA;border:1px solid #F3E2A6;border-radius:10px;padding:9px 12px;color:#6B5200}
+.pbar{height:8px;border-radius:99px;background:#EEF2EF;overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+.pbar-t{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--muted)}.pbar-t b{color:var(--navy)}
+.link-btn{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;font-size:13px;cursor:pointer;padding:0}
+.o-receipt a{display:block}
+.cal{padding:18px;margin-bottom:26px}
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.cal-head b{font-size:18px;color:var(--navy);min-width:190px;text-align:center}
+.cal-head .btn{padding:8px 14px}
+.cal-head #cal-today{margin-left:auto}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-dow{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center;padding-bottom:4px}
+.cal-day{min-height:92px;border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;background:#fff;transition:.15s;min-width:0}
+.cal-day:hover{border-color:var(--blue);background:#F6FAF7}
+.cal-day.out{background:#FAFBFA}.cal-day.out .n{color:#B5BFB8}
+.cal-day .n{font-size:12px;font-weight:700;color:var(--navy)}
+.cal-day.today{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.cal-day.today .n{color:#fff;background:var(--blue);border-radius:99px;padding:1px 7px;align-self:flex-start}
+.cal-job{font-size:11px;font-weight:700;padding:3px 6px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid transparent}
+.cal-more{font-size:11px;color:var(--muted);font-weight:600}
+.sc-h{font-size:15px;color:var(--navy);margin:8px 0 12px}
+.sc-list{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
+.sc-job{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font:inherit;cursor:pointer;transition:.15s}
+.sc-job:hover{border-color:var(--blue)}
+.sc-date{background:#EAF5EE;border-radius:12px;text-align:center;padding:8px 0;color:var(--blue)}
+.sc-date b{display:block;font-size:22px;line-height:1}.sc-date span{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.sc-info b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--navy);font-size:15px}
+.sc-info .st{padding:3px 8px;font-size:11px}
+.sc-info small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-pay{text-align:right;font-size:12.5px;display:flex;flex-direction:column;gap:4px}
+.sc-pay em{font-style:normal;font-weight:700}.sc-pay a{color:var(--blue);font-weight:600;text-decoration:none}
+.sc-pay .pay-unpaid{color:#B4232C}.sc-pay .pay-partial{color:#B07A00}.sc-pay .pay-paid{color:var(--green)}
+@media (max-width:1100px){.o-row{grid-template-columns:1fr 1fr auto}.o-row .o-total{grid-column:3}}
+@media (max-width:860px){
+  .o-stats{grid-template-columns:1fr 1fr}
+  .o-row{grid-template-columns:1fr auto}.o-row>div:nth-child(2){grid-column:1}.o-row .st{grid-row:1;grid-column:2}.o-row .o-total{grid-column:2}
+  .cal{padding:10px}.cal-grid{gap:3px}.cal-day{min-height:58px;padding:4px;border-radius:8px}
+  .cal-job{font-size:0;padding:0;height:6px;border-radius:99px}
+  .cal-head b{min-width:0;flex:1;font-size:15px}.cal-head #cal-today{margin-left:0}
+  .sc-job{grid-template-columns:54px minmax(0,1fr)}.sc-pay{grid-column:1/-1;flex-direction:row;justify-content:space-between;text-align:left}
+  .modal-card.wide{padding:18px}
+}

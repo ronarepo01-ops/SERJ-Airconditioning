@@ -41,6 +41,8 @@
     <div class="brand"><img src="assets/logo.png" alt=""><div><b>S.E.R.J</b><span>Admin Panel</span></div></div>
     <nav class="tabs">
       <button data-tab="dash" class="on"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</button>
+      <button data-tab="bookings"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Bookings<span class="tab-badge" id="bk-badge" hidden></span></button>
+      <button data-tab="schedule"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Installations</button>
       <button data-tab="products"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="9" rx="2"/><path d="M6 11h12M7 18l-1 2M12 18v2M17 18l1 2"/></svg>Units &amp; Prices</button>
       <button data-tab="brands"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></svg>Brands</button>
       <button data-tab="gallery"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>Gallery</button>
@@ -70,6 +72,32 @@
           <li><b>Contact &amp; Settings</b> — update your phone, WhatsApp, Messenger link and promo line.</li>
         </ol>
       </div>
+    </section>
+
+    <!-- BOOKINGS / TRANSACTIONS -->
+    <section class="panel" id="tab-bookings" hidden>
+      <header class="ph"><div><h2>Bookings &amp; Transactions</h2><p class="muted">Online bookings from your website appear here. You can also add a walk-in or Messenger sale yourself.</p></div>
+        <button class="btn primary" id="bk-add">+ New transaction</button></header>
+      <div class="o-stats" id="bk-stats"></div>
+      <div class="o-filters" id="bk-filters">
+        <button data-f="" class="on">All</button><button data-f="new">New</button><button data-f="confirmed">Confirmed</button><button data-f="scheduled">Scheduled</button><button data-f="installed">Installed</button><button data-f="cancelled">Cancelled</button><button data-f="unpaid">Unpaid</button>
+        <input type="search" id="bk-q" placeholder="Search name, phone, ref, unit">
+      </div>
+      <div class="o-list" id="bk-list"></div>
+    </section>
+
+    <!-- INSTALLATION SCHEDULE -->
+    <section class="panel" id="tab-schedule" hidden>
+      <header class="ph"><div><h2>Installation Schedule</h2><p class="muted">Every booking with an installation date. Click a day or a job to open it.</p></div>
+        <button class="btn primary" id="sc-add">+ Schedule installation</button></header>
+      <div class="cal card">
+        <div class="cal-head"><button class="btn ghost" id="cal-prev" aria-label="Previous month">‹</button><b id="cal-title"></b><button class="btn ghost" id="cal-next" aria-label="Next month">›</button><button class="btn ghost" id="cal-today">Today</button></div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <h3 class="sc-h">Upcoming installations</h3>
+      <div class="sc-list" id="sc-list"></div>
+      <h3 class="sc-h">Waiting for a schedule</h3>
+      <div class="sc-list" id="sc-wait"></div>
     </section>
 
     <!-- PRODUCTS -->
@@ -108,6 +136,9 @@
         <label>WhatsApp number<input name="whatsapp" placeholder="0955 597 4096"></label>
         <label class="full">Facebook Messenger link<input name="messenger" placeholder="https://m.me/..."></label>
         <label class="full">Promo line (homepage)<input name="promo" placeholder="Free 1st 10 ft installation on every brand-new unit."></label>
+        <div class="sub"><b>Payment QR codes</b><span class="muted">Shown on the Book page when a customer chooses GCash or BDO.</span></div>
+        <div class="qr-field"><div class="qr-prev" id="qr-gcash-prev">No QR</div><div style="flex:1"><b>GCash</b><input name="gcash_name" placeholder="Account name / number shown to customers" style="margin-top:8px"><div class="qr-acts"><button type="button" class="btn ghost" data-qr="qr_gcash">Replace QR</button></div></div></div>
+        <div class="qr-field"><div class="qr-prev" id="qr-bdo-prev">No QR</div><div style="flex:1"><b>BDO</b><input name="bdo_name" placeholder="Account name / number shown to customers" style="margin-top:8px"><div class="qr-acts"><button type="button" class="btn ghost" data-qr="qr_bdo">Replace QR</button></div></div></div>
         <div class="row-end"><button class="btn primary" type="submit">Save settings</button></div>
       </form>
     </section>
@@ -138,6 +169,56 @@
   </form>
 </div>
 
+<!-- BOOKING MODAL -->
+<div class="modal" id="bk-modal" hidden>
+  <form class="modal-card wide" id="bk-form">
+    <header><div><h3 id="bk-title">New transaction</h3><small class="muted" id="bk-sub"></small></div><button type="button" class="btn ghost" data-bkclose>✕</button></header>
+    <div class="o-detail">
+      <div>
+        <h4>Customer</h4>
+        <div class="form-grid">
+          <label class="full">Full name<input name="customer_name" required></label>
+          <label>Mobile number<input name="phone" required></label>
+          <label>Email<input name="email" type="email"></label>
+          <label class="full">Address<input name="address"></label>
+          <div class="full bk-contact" id="bk-contact"></div>
+        </div>
+        <h4>Order</h4>
+        <div class="form-grid">
+          <label class="full">Service<select name="service"><option>Brand-new unit + installation</option><option>Installation only (I have a unit)</option><option>Aircon cleaning</option><option>Repair / check-up</option><option>Relocation / reinstallation</option></select></label>
+          <label class="full">Unit<select name="product_id"></select></label>
+          <label>Quantity<input name="qty" type="number" min="1" value="1"></label>
+          <label>Total amount (₱)<input name="amount" type="number" min="0" step="1" placeholder="0"></label>
+          <label class="full">Customer notes<textarea name="notes" rows="2"></textarea></label>
+        </div>
+      </div>
+      <div>
+        <h4>Status</h4>
+        <div class="o-status" id="bk-status">
+          <button type="button" class="st st-new" data-s="new">New</button><button type="button" class="st st-confirmed" data-s="confirmed">Confirmed</button><button type="button" class="st st-scheduled" data-s="scheduled">Scheduled</button><button type="button" class="st st-installed" data-s="installed">Installed</button><button type="button" class="st st-cancelled" data-s="cancelled">Cancelled</button>
+        </div>
+        <h4>Installation schedule</h4>
+        <div class="form-grid">
+          <label>Install date<input name="install_date" type="date"></label>
+          <label>Time<input name="install_time" placeholder="e.g. 9:00 AM"></label>
+          <label class="full">Technician / team<input name="technician" list="tech-list" placeholder="e.g. Team A"></label>
+          <div class="full muted bk-pref" id="bk-pref"></div>
+        </div>
+        <h4>Payment</h4>
+        <div class="form-grid">
+          <label>Method<select name="payment_method"><option>Cash</option><option>GCash</option><option>BDO</option><option>Other</option></select></label>
+          <label>Amount paid (₱)<input name="amount_paid" type="number" min="0" step="1" value="0"></label>
+          <div class="full bk-paybar" id="bk-paybar"></div>
+          <div class="full o-receipt" id="bk-proof" hidden></div>
+          <label class="full">Internal notes<textarea name="admin_notes" rows="2" placeholder="Only you can see this"></textarea></label>
+        </div>
+      </div>
+    </div>
+    <footer><button type="button" class="btn danger-ghost" id="bk-delete" hidden>Delete</button><span style="flex:1"></span><button type="button" class="btn ghost" data-bkclose>Cancel</button><button class="btn primary" type="submit" id="bk-save">Save</button></footer>
+  </form>
+</div>
+<datalist id="tech-list"></datalist>
+
 <!-- BRAND MODAL -->
 <div class="modal" id="b-modal" hidden>
   <form class="modal-card small" id="b-form">
@@ -155,5 +236,6 @@
 <script src="assets/js/vendor/supabase.min.js"></script>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/admin.js"></script>
+<script src="assets/js/admin-bookings.js"></script>
 </body>
 </html>

@@ -19,7 +19,9 @@
     const { data: ok } = await db.rpc('is_admin');
     if (!ok) { await db.auth.signOut(); $('#login').hidden = false; $('#login-msg').textContent = 'This account is not allowed to edit the website.'; return; }
     $('#login').hidden = true; $('#app').hidden = false; $('#who').textContent = session.user.email;
+    window.SERJ_ADMIN = { db, toast, showTab, products: () => products };
     await Promise.all([loadProducts(), loadSettings(), loadBrands(), loadGallery()]);
+    window.dispatchEvent(new Event('serj:admin'));
   }
   $('#login-form').addEventListener('submit', async e => {
     e.preventDefault(); const btn = $('#login-btn'); btn.disabled = true; $('#login-msg').textContent = '';
@@ -168,7 +170,7 @@
   }
   $('#settings-form').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target;
-    const rows = ['phone','whatsapp','messenger','promo'].map(k => ({ key: k, value: f.elements[k].value.trim(), updated_at: new Date().toISOString() }));
+    const rows = ['phone','whatsapp','messenger','promo','gcash_name','bdo_name'].map(k => ({ key: k, value: f.elements[k].value.trim(), updated_at: new Date().toISOString() }));
     const { error } = await db.from('settings').upsert(rows);
     toast(error ? 'Save failed — try again' : 'Settings saved');
   });

@@ -1153,3 +1153,17 @@ footer{padding:64px 0 24px}
   .cat-types button{flex:none}
 }
 .brand-text b,.brand-text span,.nav .cart-btn,.nav .cart-btn .ct{white-space:nowrap}@media(max-width:1180px) and (min-width:901px){.brand-text span{font-size:9px;letter-spacing:.12em}.nav-links{gap:14px}.nav .cart-btn{padding-left:14px;padding-right:14px}}
+
+/* ===== Booking ===== */
+.nav-book{padding:11px 18px;font-size:11px;box-shadow:none}
+.prod-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prod-btns .btn{justify-content:center;padding:13px 10px}
+#book-form .field small{font-weight:500}
+#book-form .pay-opt{flex:1;min-width:170px}
+#book-form .pb-qr{width:220px;max-width:100%;display:block;margin:12px auto 4px}
+#book-form .proof{margin-bottom:0}
+.summary .sum-line b{text-align:right}
+@media (max-width:900px){.nav-book{display:none}}
+@media (max-width:600px){#unit-row{grid-template-columns:1fr 90px!important}#book-form .pay-opt{min-width:100%}}
+.nav-links .m-only{display:none}
+@media (max-width:900px){.nav-links .m-only{display:list-item}}

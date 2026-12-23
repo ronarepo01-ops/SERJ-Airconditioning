@@ -32,7 +32,7 @@
       <p class="brand-line">${esc(p.brand)}</p>
       ${feats.length ? `<ul>${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
       ${priceHtml(p)}
-      <div class="prod-btns"><a href="${msgLink(p)}" target="_blank" rel="noopener" class="btn btn-ghost">Ask on Messenger</a></div>
+      <div class="prod-btns"><a href="book.html?unit=${p.id}" class="btn btn-primary">Book</a><a href="${msgLink(p)}" target="_blank" rel="noopener" class="btn btn-ghost">Ask</a></div>
     </article>`;
   }
 
